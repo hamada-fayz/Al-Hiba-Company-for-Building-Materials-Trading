@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الهبة | القوة والجودة</title>
+    
+    <!-- Fonts: Cairo (Modern Arabic) + Oswald (Industrial English Numbers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#9e1b1b',    /* أحمر قاني قوي */
+                        brandOrange: '#d97706', /* برتقالي صناعي */
+                        concrete: '#f3f4f6',    /* لون الخرسانة */
+                        darkMetal: '#1f2937',   /* لون المعدن الغامق للنصوص */
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-darkMetal font-cairo overflow-x-hidden selection:bg-brandRed selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-brandOrange z-[100] transition-all duration-300 w-0"></div>
+
+    <!-- Navbar (Floating & Glass) -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-500 py-4">
+        <div class="container mx-auto px-6">
+            <div class="bg-white/90 backdrop-blur-md shadow-2xl rounded-tr-3xl rounded-bl-3xl px-6 py-3 flex justify-between items-center border-r-4 border-brandRed">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-brandRed text-white flex items-center justify-center text-2xl font-black transform -skew-x-12 group-hover:skew-x-0 transition duration-300 shadow-lg">
+                        H
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black leading-none tracking-tight">الـهـبـة</span>
+                        <span class="text-xs font-bold text-brandOrange tracking-widest">لمواد البناء</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 font-bold">
+                    <a href="#home" class="nav-item active">الرئيسية</a>
+                    <a href="#about" class="nav-item">المصنع</a>
+                    <a href="#products" class="nav-item">المنتجات</a>
+                    <a href="#clients" class="nav-item">العملاء</a>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="#contact" class="hidden md:flex items-center gap-2 bg-darkMetal text-white px-6 py-2 font-bold transform -skew-x-12 hover:bg-brandRed hover:skew-x-0 transition-all duration-300 shadow-lg group">
+                    <span class="transform skew-x-12 group-hover:skew-x-0 transition-all">تواصل معنا</span>
+                    <i class="fa-solid fa-arrow-left transform skew-x-12 group-hover:translate-x-[-5px] transition-all"></i>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button id="menu-btn" class="md:hidden text-3xl text-brandRed"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center gap-8 text-2xl font-black">
+            <button id="close-menu" class="absolute top-6 right-6 text-4xl text-gray-400 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+            <a href="#home" class="hover:text-brandRed">الرئيسية</a>
+            <a href="#about" class="hover:text-brandRed">المصنع</a>
+            <a href="#products" class="hover:text-brandRed">المنتجات</a>
+            <a href="#contact" class="hover:text-brandRed">اتصل بنا</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Diagonal Split Design) -->
+    <header id="home" class="relative h-screen flex items-center overflow-hidden bg-concrete">
+        <!-- Background Shape -->
+        <div class="absolute top-0 right-0 w-[70%] h-full bg-white transform -skew-x-[20deg] origin-top translate-x-32 z-10 hidden lg:block border-l border-gray-200"></div>
+        
+        <!-- Animated Background Image (Parallax) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1599818468766-38cb44170364?q=80&w=1920" class="w-full h-full object-cover opacity-80 parallax-img">
+            <div class="absolute inset-0 bg-white/30 backdrop-grayscale-[50%]"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-20 flex items-center h-full">
+            <div class="w-full lg:w-1/2 pt-20">
+                <div class="flex items-center gap-4 mb-4" data-aos="fade-left">
+                    <span class="h-1 w-16 bg-brandRed"></span>
+                    <span class="font-oswald font-bold text-brandRed tracking-[0.3em]">SINCE 2009</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-black leading-[0.9] mb-8 text-darkMetal" data-aos="fade-up" data-aos-delay="200">
+                    الجـودة <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-l from-brandRed to-brandOrange" style="filter: drop-shadow(0px 2px 0px rgba(0,0,0,0.1));">الصلبة</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-600 mb-10 font-bold border-r-4 border-brandOrange pr-6 leading-relaxed max-w-lg" data-aos="fade-up" data-aos-delay="400">
+                    نحن لا ننقل الجير ومواد البناء فحسب، بل نبني جسور الثقة مع كبرى مناجم الذهب والمصانع في مصر.
+                </p>
+
+                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="600">
+                    <a href="#products" class="btn-industrial bg-brandRed text-white border-2 border-brandRed hover:bg-transparent hover:text-brandRed">
+                        <span>استكشف المنتجات</span>
+                    </a>
+                    <a href="#contact" class="btn-industrial bg-transparent text-darkMetal border-2 border-darkMetal hover:bg-darkMetal hover:text-white">
+                        <span>طلب عرض سعر</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Decor Elements -->
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-20"></div>
+    </header>
+
+    <!-- Factory & About (Creative Grid) -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-concrete rounded-bl-full opacity-50"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Text Area -->
+                <div class="lg:w-5/12 sticky top-32 h-fit" data-aos="fade-left">
+                    <h2 class="text-5xl font-black mb-6">مصنع <span class="text-brandRed">الهبة</span></h2>
+                    <p class="text-gray-500 text-lg mb-8 leading-8 text-justify">
+                        بنية تحتية متطورة تم تصميمها لتلبية ضخامة الطلب في السوق المصري. نمتلك سايلوهات تخزين حديثة تحافظ على الكفاءة الكيميائية لمنتجات الجير، مما يجعلنا المورد الأول لمناجم السكري وشركات التطهير.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="p-4 bg-concrete border-r-4 border-brandRed transform hover:-translate-y-2 transition duration-300">
+                            <i class="fa-solid fa-truck-ramp-box text-3xl text-brandOrange mb-2"></i>
+                            <h4 class="font-bold text-xl">أسطول لوجستي</h4>
+                        </div>
+                        <div class="p-4 bg-concrete border-r-4 border-brandRed transform hover:-translate-y-2 transition duration-300">
+                            <i class="fa-solid fa-flask text-3xl text-brandOrange mb-2"></i>
+                            <h4 class="font-bold text-xl">جودة مختبرة</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images Area (Masonry Look) -->
+                <div class="lg:w-7/12 grid grid-cols-2 gap-4">
+                    <div class="space-y-4 mt-12">
+                        <img src="images\1.jpeg" class="w-full h-80 object-cover rounded-2xl shadow-xl hover:scale-[1.02] transition duration-500" data-aos="zoom-in-up">
+                        <div class="bg-brandRed text-white p-8 rounded-2xl shadow-xl flex flex-col justify-center items-center text-center" data-aos="fade-up">
+                            <h3 class="text-5xl font-oswald font-bold mb-2">+15</h3>
+                            <p>عاماً من الخبرة</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-darkMetal text-white p-8 rounded-2xl shadow-xl flex flex-col justify-center items-center text-center" data-aos="fade-down">
+                            <h3 class="text-5xl font-oswald font-bold mb-2">100%</h3>
+                            <p>التزام بالمواعيد</p>
+                        </div>
+                        <img src="images\2.jpeg" class="w-full h-80 object-cover rounded-2xl shadow-xl hover:scale-[1.02] transition duration-500" data-aos="zoom-in-up" data-aos-delay="200">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products (3D Tilt Cards) -->
+   <!-- Products (Updated: 2 Columns) -->
+    <section id="products" class="py-24 bg-concrete relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#8a0000 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-brandOrange font-bold tracking-widest uppercase">ماذا نقدم</span>
+                <h2 class="text-4xl md:text-6xl font-black text-darkMetal mt-2">منتجات فائقة الجودة</h2>
+            </div>
+
+            <!-- تم التعديل: شبكة من عمودين وتوسيط المحتوى -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- Card 1: جير مطفي -->
+                <div class="card-3d bg-white p-2 shadow-2xl group cursor-pointer" onclick="openDrawer('product1')">
+                    <div class="h-64 overflow-hidden relative border-b-4 border-brandRed">
+                        <!-- ضع مسار صورتك هنا بدلاً من الرابط الحالي -->
+                        <img src="images\product1.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:rotate-1">
+                        <div class="absolute inset-0 bg-brandRed/0 group-hover:bg-brandRed/20 transition duration-500"></div>
+                        <div class="absolute bottom-4 right-4 bg-white px-4 py-1 font-bold text-sm shadow-md">اضغط للتفاصيل</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="text-6xl text-concrete absolute -top-10 left-4 font-oswald font-bold z-0 group-hover:text-gray-200 transition">01</div>
+                        <h3 class="text-2xl font-black text-darkMetal mb-2 relative z-10 group-hover:text-brandRed transition">جير مطفي</h3>
+                        <p class="text-gray-500 text-sm relative z-10">الحل الأمثل لمعالجة المياه والتطهير الصناعي.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: جير حي (تم التعديل) -->
+                <div class="card-3d bg-white p-2 shadow-2xl group cursor-pointer transform md:-translate-y-4" onclick="openDrawer('product2')">
+                    <div class="h-64 overflow-hidden relative border-b-4 border-brandOrange">
+                        <!-- ضع مسار صورتك هنا بدلاً من الرابط الحالي -->
+                        <img src="images\product2.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:rotate-1">
+                        <div class="absolute inset-0 bg-brandOrange/0 group-hover:bg-brandOrange/20 transition duration-500"></div>
+                        <div class="absolute bottom-4 right-4 bg-white px-4 py-1 font-bold text-sm shadow-md">اضغط للتفاصيل</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="text-6xl text-concrete absolute -top-10 left-4 font-oswald font-bold z-0 group-hover:text-gray-200 transition">02</div>
+                        <h3 class="text-2xl font-black text-darkMetal mb-2 relative z-10 group-hover:text-brandOrange transition">جير حي</h3>
+                        <p class="text-gray-500 text-sm relative z-10">عامل أساسي في مناجم الذهب وصناعة الصلب.</p>
+                    </div>
+                </div>
+
+                <!-- تم حذف المنتج الثالث -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Slider (High End) -->
+    <section id="clients" class="py-16 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 text-center mb-10">
+            <h3 class="text-xl font-bold text-gray-400 uppercase tracking-widest">شركاء النجاح</h3>
+        </div>
+        <div class="overflow-hidden whitespace-nowrap py-4 border-y border-gray-100 bg-gray-50">
+            <div class="inline-block animate-marquee">
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">منجم السكري</span>
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">صناعات البناء المتقدمة</span>
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">الشركة المالية والصناعية</span>
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">إيفر جرو</span>
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">الوطنية للدواجن</span>
+                <!-- Repeat -->
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">منجم السكري</span>
+                <span class="mx-8 text-2xl font-black text-gray-300 hover:text-brandRed transition duration-300 cursor-default">صناعات البناء المتقدمة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Impactful CTA) -->
+    <!-- Contact Section (Updated) -->
+    <section id="contact" class="relative py-32 bg-darkMetal text-white overflow-hidden">
+        <!-- Decor -->
+        <div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-brandRed rounded-full blur-[120px] opacity-40"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-5xl md:text-7xl font-black mb-8" data-aos="zoom-in">تواصل معنا</h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                للحصول على عروض الأسعار أو الاستفسارات الإدارية، يرجى استخدام قنوات الاتصال الرسمية المعتمدة.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <!-- زر الواتساب (اختياري إذا أردت إبقائه) -->
+                <a href="https://wa.me/201008075241" target="_blank" class="group relative px-8 py-5 bg-green-600 overflow-hidden font-bold rounded-sm shadow-[0_10px_20px_rgba(22,163,74,0.3)]">
+                    <div class="absolute inset-0 w-full h-full bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition duration-500"></div>
+                    <span class="relative flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> واتساب مباشر
+                    </span>
+                </a>
+
+                <!-- الزر الأحمر الجديد (قنوات الاتصال) -->
+                <button onclick="openModal('contactModal')" class="group relative px-10 py-5 bg-brandRed overflow-hidden font-bold rounded-sm shadow-[0_10px_20px_rgba(138,0,0,0.5)] transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="absolute inset-0 w-full h-full bg-white/10 transform -translate-y-full group-hover:translate-y-0 transition duration-500"></div>
+                    <span class="relative flex items-center gap-3 text-lg">
+                        <i class="fa-solid fa-address-card text-2xl"></i> قنوات الاتصال
+                    </span>
+                </button>
+            </div>
+
+            <!-- ============ ضــع كــود الخريطــة هنـــا ============ -->
+            <div class="mt-12 w-full h-80 rounded-xl overflow-hidden shadow-2xl border-4 border-gray-700 relative z-20">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3424.183169514203!2d29.59035197560498!3d30.881536528427983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f58787139ae677%3A0x792edc9969b98614!2z2LPZgdin2LHZiiDZhdmI2YQ!5e0!3m2!1sar!2seg!4v1771072946485!5m2!1sar!2seg" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+            <!-- =================================================== -->
+            <div class="mt-16 pt-8 border-t border-gray-800 text-gray-500 text-sm flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 شركة الهبة لتجارة مواد البناء.</p>
+                <!-- بيانات السجل الضريبي كما في الصورة لزيادة المصداقية -->
+                <p class="text-xs font-oswald text-gray-600 mt-2 md:mt-0">hma</p>
+            </div>
+        </div>
+    </section>    
+    <!-- ================= Product Drawers (Off-Canvas Modals) ================= -->
+    <!-- Drawer Overlay -->
+   <!-- ================= Product Drawers (Off-Canvas Modals) ================= -->
+    <!-- Drawer Overlay -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden transition-opacity duration-300 backdrop-blur-sm" onclick="closeAllDrawers()"></div>
+
+    <!-- Product 1 Drawer -->
+    <div id="product1" class="product-drawer fixed top-0 right-0 h-full w-full md:w-[500px] bg-white z-[70] transform translate-x-full transition-transform duration-500 shadow-2xl overflow-y-auto">
+        <div class="h-64 bg-gray-200">
+            <!-- ضع مسار صورتك هنا -->
+            <img src="images\product1.jpg" class="w-full h-full object-cover">
+        </div>
+        <button onclick="closeAllDrawers()" class="absolute top-4 left-4 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-brandRed font-bold hover:bg-brandRed hover:text-white transition shadow-lg"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="p-8">
+            <h3 class="text-3xl font-black text-brandRed mb-2">جير مطفي</h3>
+            <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold rounded mb-6 inline-block">تطهير ومعالجة</span>
+            
+            <p class="text-gray-600 leading-relaxed mb-8">
+                نقدم جير مطفي يتميز بنقاء كيميائي عالي، مما يجعله الخيار الأمثل لمحطات مياه الشرب والصرف الصحي. يضمن إزالة الشوائب بكفاءة عالية وضبط معدلات الحموضة بدقة متناهية.
+            </p>
+
+            <h4 class="font-bold mb-4 border-b border-gray-200 pb-2">التطبيقات:</h4>
+            <ul class="space-y-3 mb-8 text-sm font-semibold text-gray-700">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-flask text-brandRed"></i> معالجة المياه والصرف الصحي.</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-flask text-brandRed"></i> الصناعات الغذائية وتكرير السكر.</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-flask text-brandRed"></i> معادلة التربة الزراعية.</li>
+            </ul>
+
+            <a href="https://wa.me/201220014103" class="block w-full text-center bg-brandOrange text-white py-4 font-bold rounded hover:bg-orange-700 transition shadow-lg">
+                اطلب عرض سعر <i class="fa-brands fa-whatsapp mr-2"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Product 2 Drawer (بيانات موسعة ومحدثة للجير الحي) -->
+    <div id="product2" class="product-drawer fixed top-0 right-0 h-full w-full md:w-[500px] bg-white z-[70] transform translate-x-full transition-transform duration-500 shadow-2xl overflow-y-auto">
+        <div class="h-64 bg-gray-200">
+            <!-- ضع مسار صورتك هنا -->
+            <img src="images\product2.jpg" class="w-full h-full object-cover">
+        </div>
+        <button onclick="closeAllDrawers()" class="absolute top-4 left-4 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-brandRed font-bold hover:bg-brandRed hover:text-white transition shadow-lg"><i class="fa-solid fa-xmark"></i></button>
+        <div class="p-8">
+            <h3 class="text-3xl font-black text-brandOrange mb-2">جير حي (أكسيد الكالسيوم)</h3>
+            <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold rounded mb-6 inline-block">صناعات ثقيلة وتعدين</span>
+
+            <p class="text-gray-600 leading-relaxed mb-6">
+                أكسيد كالسيوم (CaO) عالي النقاء يتم إنتاجه بأحدث الأفران لضمان نشاط كيميائي (Reactivity) عالي. يعتبر المكون الأساسي في العمليات الصناعية الكبرى نظراً لقدرته الفائقة على التفاعل وإزالة الشوائب.
+            </p>
+
+            <div class="bg-concrete p-4 rounded-lg border-r-4 border-brandOrange mb-6">
+                <h5 class="font-bold text-darkMetal mb-2">المواصفات الفنية:</h5>
+                <ul class="text-sm space-y-2 text-gray-700">
+                    <li class="flex justify-between border-b border-gray-300 pb-1"><span>نقاء (CaO)</span> <span class="font-bold">> 90%</span></li>
+                    <li class="flex justify-between border-b border-gray-300 pb-1"><span>النشاط (Reactivity)</span> <span class="font-bold">عالي (t60 < 2min)</span></li>
+                    <li class="flex justify-between"><span>الأحجام</span> <span class="font-bold">كتل / حبيبات / بودرة ناعمة</span></li>
+                </ul>
+            </div>
+
+            <h4 class="font-bold mb-4 border-b border-gray-200 pb-2">أهم الاستخدامات:</h4>
+            <ul class="space-y-3 mb-8 text-sm font-semibold text-gray-700">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-gem text-brandOrange"></i> <span class="font-bold text-black">مناجم الذهب:</span> يستخدم في ضبط الـ pH في أحواض السيانيد.</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-industry text-brandOrange"></i> <span class="font-bold text-black">صناعة الصلب:</span> إزالة الشوائب (Sulphur & Phosphorus).</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-flask text-brandOrange"></i> <span class="font-bold text-black">الصناعات الكيميائية:</span> مادة أولية للعديد من المركبات.</li>
+            </ul>
+
+            <a href="https://wa.me/201220014103" class="block w-full text-center bg-brandRed text-white py-4 font-bold rounded hover:bg-red-800 transition shadow-lg">
+                تواصل مع قسم المبيعات <i class="fa-brands fa-whatsapp mr-2"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Product 3 Drawer -->
+    <div id="product3" class="product-drawer fixed top-0 right-0 h-full w-full md:w-[500px] bg-white z-[70] transform translate-x-full transition-transform duration-500 shadow-2xl overflow-y-auto">
+        <div class="h-64 bg-gray-200">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=600" class="w-full h-full object-cover">
+        </div>
+        <button onclick="closeAllDrawers()" class="absolute top-4 left-4 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-brandRed font-bold hover:bg-brandRed hover:text-white transition shadow-lg"><i class="fa-solid fa-xmark"></i></button>
+        <div class="p-8">
+            <h3 class="text-3xl font-black text-darkMetal mb-2">مواد بناء</h3>
+            <p class="text-gray-600 leading-relaxed mb-8">
+                أسمنت، جبس، ومواد دراي مكس. نضمن لك مواد أساسية بمواصفات قياسية لبناء يدوم.
+            </p>
+            <a href="https://wa.me/201220014103" class="block w-full text-center bg-darkMetal text-white py-4 font-bold rounded hover:bg-black transition shadow-lg">
+                اطلب الكمية الآن
+            </a>
+        </div>
+    </div>
+
+<!-- Contact Info Modal (Design based on Document) -->
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden relative transform scale-95 transition-transform duration-300" id="contactModalContent">
+            
+            <!-- Header (Red Stripe) -->
+            <div class="bg-brandRed p-6 text-white flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-black">قنوات الاتصال الرسمية</h3>
+                    <p class="text-sm opacity-90">الهبة لتجارة مواد البناء</p>
+                </div>
+                <button onclick="closeModal('contactModal')" class="w-8 h-8 bg-white/20 hover:bg-white hover:text-brandRed rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body (Information from Image) -->
+            <div class="p-8 space-y-6 bg-gray-50">
+                
+                <!-- Manager Name -->
+                <div class="text-center border-b border-gray-200 pb-4">
+                    <p class="text-xs text-gray-500 font-bold mb-1">المدير المسؤول</p>
+                    <h4 class="text-xl font-black text-darkMetal">أحمد دسوقي عبد المجيد عمر</h4>
+                </div>
+
+                <!-- Phone Numbers -->
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-brandOrange/10 rounded-lg flex items-center justify-center text-brandOrange text-xl shrink-0">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500">أرقام الهاتف</p>
+                        <a href="tel:01220014103" class="block text-lg font-bold text-darkMetal hover:text-brandRed transition font-oswald">01220014103</a>
+                        <a href="tel:01008075241" class="block text-lg font-bold text-darkMetal hover:text-brandRed transition font-oswald">01008075241</a>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-brandRed/10 rounded-lg flex items-center justify-center text-brandRed text-xl shrink-0">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500">البريد الإلكتروني</p>
+                        <a href="mailto:hhu_77@yahoo.com" class="block text-lg font-bold text-darkMetal hover:text-brandRed transition font-oswald">hhu_77@yahoo.com</a>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-gray-200 rounded-lg flex items-center justify-center text-gray-600 text-xl shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500">العنوان</p>
+                        <p class="text-base font-bold text-darkMetal leading-relaxed">
+                            الإسكندرية - برج العرب الجديدة<br>
+                            مول سفاري - الدور الثاني
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer (Tax Info) -->
+            <div class="bg-gray-100 p-4 text-center border-t border-gray-200">
+                <div class="flex justify-center gap-4 text-xs font-oswald font-bold text-gray-500">
+                    <span>رقم التسجيل الضريبي:284-781-323
+</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

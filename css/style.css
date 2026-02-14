@@ -1,0 +1,73 @@
+/* Industrial Styles */
+
+/* 1. Industrial Button */
+.btn-industrial {
+    position: relative;
+    padding: 12px 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    transform: skew(-15deg); /* إمالة الزر ليعطي طابع السرعة والقوة */
+    transition: all 0.3s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-industrial span {
+    transform: skew(15deg); /* تعديل النص ليكون مستقيماً */
+    display: block;
+}
+
+.btn-industrial:hover {
+    transform: skew(-15deg) translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* 2. Marquee Animation (شريط العملاء) */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
+}
+.animate-marquee {
+    animation: marquee 25s linear infinite;
+}
+
+/* 3. Parallax Hero Image */
+.parallax-img {
+    transform-origin: center;
+    transition: transform 0.1s linear; 
+    /* سيتم التحكم بها بالجافا سكريبت */
+}
+
+/* 4. Active Nav Item */
+.nav-item {
+    position: relative;
+    padding-bottom: 5px;
+    color: #1f2937;
+    transition: color 0.3s;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background-color: #9e1b1b; /* brandRed */
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover { color: #9e1b1b; }
+.nav-item:hover::after, .nav-item.active::after { width: 100%; }
+
+/* 5. Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #9e1b1b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7f1d1d; }
+
+/* 6. Utility for Drawer Open state */
+body.drawer-open {
+    overflow: hidden;
+}
